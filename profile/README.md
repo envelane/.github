@@ -8,11 +8,25 @@ Two lanes for email in one workspace.
 
 ## Connect an inbox
 
-Point a [Streamable HTTP MCP client](https://envelane.com/mcp-email-server) at `https://api.envelane.dev/v1/mcp` with an inbox-scoped Bearer token. To work from a terminal, install the CLI with Go 1.27+.
+Point a [Streamable HTTP MCP client](https://envelane.com/mcp-email-server) at `https://api.envelane.dev/v1/mcp` with an inbox-scoped Bearer token.
+
+## Install the CLI
+
+**Prebuilt binary (macOS & Linux, no Go required)**
 
 ```sh
-go install github.com/envelane/envelane/cmd/envelane@latest
-envelane auth login
+curl -fsSL https://raw.githubusercontent.com/envelane/envelane/main/install.sh | sh
 ```
+
+The installer verifies the [release](https://github.com/envelane/envelane/releases) against `SHA256SUMS` and installs `~/.local/bin/envelane`. Run the printed `export PATH` command if prompted.
+
+**From source with Go 1.24+**
+
+```sh
+GOBIN="$HOME/.local/bin" go install github.com/envelane/envelane/cmd/envelane@latest
+export PATH="$HOME/.local/bin:$PATH"
+```
+
+Run `envelane --version` to check the installation. To keep the PATH change in new terminals, add the export line to your shell profile. Run `envelane auth login` to connect your account.
 
 [Developer Hub](https://github.com/envelane/envelane) · [API documentation](https://envelane.com/docs)
