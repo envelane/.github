@@ -27,6 +27,6 @@ GOBIN="$HOME/.local/bin" go install github.com/envelane/envelane/cmd/envelane@la
 export PATH="$HOME/.local/bin:$PATH"
 ```
 
-Run `envelane --version` to check the installation. To keep the PATH change in new terminals, add the export line to your shell profile. Run `envelane auth login` to connect your account.
+Run `envelane --version` to check the installation. To keep the PATH change in new terminals, add the export line to your shell profile. Run `envelane auth login`, compare the code in your browser with the terminal, then authorize your workspace. Use `envelane auth login --with-token` to enter an existing key with input hidden.
 
 [Developer Hub](https://github.com/envelane/envelane) · [API documentation](https://envelane.com/docs)
